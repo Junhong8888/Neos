@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'nfc_confirmation_screen.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -300,16 +301,18 @@ class EditDetailModal extends StatelessWidget {
 
           // Save Button
           ElevatedButton(
-            onPressed: () {
-              print('$title data saved!');
-              Navigator.pop(context);
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
-              foregroundColor: Colors.white,
-              minimumSize: const Size(double.infinity, 50),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-            ),
+               onPressed: () {
+                  print('$title data save initiated.');
+                  
+              // 1. Close the bottom sheet (EditDetailModal)
+                  Navigator.pop(context); 
+
+              // 2. Navigate immediately to the NFC confirmation step
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const NfcConfirmationScreen()),
+              );
+               },
             child: const Text('Save', style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold)),
           ),
         ],
